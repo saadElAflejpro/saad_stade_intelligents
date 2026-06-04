@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "author": "saad el aflej",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 9.6, "left": -23.96, "attrs": {} },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -393.3,
+      "left": -187.8,
+      "attrs": { "temperature": "58.6", "humidity": "73" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -236.8,
+      "left": -536.8,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -63.2,
+      "left": -602.58,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -161.7,
+      "left": 168.7,
+      "attrs": { "distance": "274" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 351.6,
+      "left": -620.2,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 280.8,
+      "left": -295.8,
+      "attrs": { "volume": "0.1" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 276.4, "left": 249.6, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "ldr1:VCC", "esp:3V3", "red", [ "h153.6", "v182.4" ] ],
+    [ "dht1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "ldr1:GND", "esp:GND.1", "black", [ "h268.8", "v374" ] ],
+    [ "pir1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "pir1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "ldr1:AO", "esp:34", "green", [ "h115.2", "v191.3" ] ],
+    [ "dht1:VCC", "esp:3V3", "red", [ "v9.6", "h134.4", "v-38.4" ] ],
+    [ "esp:15", "dht1:SDA", "green", [ "h38.4", "v48", "h-288.1" ] ],
+    [ "pir1:OUT", "esp:27", "green", [ "v0" ] ],
+    [ "ultrasonic1:VCC", "esp:5V", "red", [ "v0" ] ],
+    [ "esp:GND.3", "ultrasonic1:GND", "black", [ "h0" ] ],
+    [ "esp:12", "ultrasonic1:TRIG", "green", [ "h-47.85", "v-220.8" ] ],
+    [ "esp:14", "ultrasonic1:ECHO", "green", [ "h0" ] ],
+    [ "esp:26", "bz1:2", "green", [ "h-239.45" ] ],
+    [ "bz1:1", "esp:GND.1", "black", [ "v0" ] ],
+    [ "esp:5V", "servo1:V+", "red", [ "v67.2", "h240.15", "v57.5" ] ],
+    [ "esp:GND.3", "servo1:GND", "black", [ "h0" ] ],
+    [ "esp:25", "servo1:PWM", "green", [ "h-28.65", "v230.2" ] ],
+    [ "led1:A", "esp:2", "green", [ "v0" ] ],
+    [ "led1:C", "esp:GND.1", "black", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
